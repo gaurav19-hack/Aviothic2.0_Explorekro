@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foods - ExploreKro</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(90deg, #fe0558, #1d00f8);
+      background-size: 400% 400%;
+      animation: colorChange 10s infinite;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Animation Keyframes */
+    @keyframes colorChange {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      background: linear-gradient(90deg,#fe0558, #1d00f8);
+      color: white;
+      padding: 1rem 0;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links button, .search-bar button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .nav-links button:hover {
+      color: #ffcc00;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .search-bar input {
+      padding: 0.5rem;
+      border: none;
+      border-radius: 20px;
+      outline: none;
+    }
+
+    .search-bar button {
+      background: #ffcc00;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .search-bar button:hover {
+      background: #ffc107;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #fff;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    }
+
+    .foods {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr); /* 4 items per row */
+      gap: 1.5rem;
+    }
+
+    .food-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .food-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .food-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .food-info {
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .food-info h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: #d84315;
+    }
+
+    .food-info p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 1rem;
+    }
+
+    .food-info button {
+      background: linear-gradient(90deg, #ff6f61, #d84315);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .food-info button:hover {
+      background: linear-gradient(90deg, #d84315, #bf360c);
+      transform: scale(1.1);
+    }
+
+    footer {
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <div class="logo">ExploreKro</div>
+      <div class="search-bar">
+        <input type="text" placeholder="Search categories...">
+        <button>Search</button>
+      </div>
+      <div class="nav-links">
+        <button onclick="window.location.href='bikes.html'">Bikes</button>
+        <button onclick="window.location.href='stay.html'">Stay</button>
+        <button onclick="window.location.href='foods.html'">Foods</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <h1>Discover Delicious Cuisines</h1>
+    <div class="foods">
+      <!-- Food Cards -->
+      <div class="food-card">
+        <img src="punjavi.html" alt="Punjabi Thali">
+        <div class="food-info">
+          <h3>Punjabi Thali</h3>
+          <p>Authentic flavors from Punjab.</p>
+          <button>Order Now</button>
+        </div>
+      </div>
+      <div class="food-card">
+        <img src="spice.html" alt="Goan Seafood">
+        <div class="food-info">
+          <h3>Goan Seafood</h3>
+          <p>Fresh catch with coastal spices.</p>
+          <button>Order Now</button>
+        </div>
+      </div>
+      <div class="food-card">
+        <img src="rajast.html" alt="Rajasthani Dal Baati">
+        <div class="food-info">
+          <h3>Rajasthani Dal Baati</h3>
+          <p>Rustic and hearty delicacy.</p>
+          <button>Order Now</button>
+        </div>
+      </div>
+      <div class="food-card">
+        <img src="bengali1.html" alt="Bengali Sweets">
+        <div class="food-info">
+          <h3>Bengali Sweets</h3>
+          <p>Indulge in traditional desserts.</p>
+          <button>Order Now</button>
+        </div>
+      </div>
+      <div class="food-card">
+        <img src="dosa.html" alt="South Indian Dosa">
+        <div class="food-info">
+          <h3>South Indian Dosa</h3>
+          <p>Crispy delight from the south.</p>
+          <button>Order Now</button>
+        </div>
+      </div>
+      <div class="food-card">
+        <img src="rogan.html" alt="Kashmiri Rogan Josh">
+        <div class="food-info">
+          <h3>Kashmiri Rogan Josh</h3>
+          <p>Aromatic lamb curry.</p>
+          <button>Order Now</button>
+        </div>
+      </div>
+      <div class="food-card">
+        <img src="vada.html" alt="Mumbai Vada Pav">
+        <div class="food-info">
+          <h3>Mumbai Vada Pav</h3>
+          <p>Street food at its best.</p>
+          <button>Order Now</button>
+        </div>
+      </div>
+      <div class="food-card">
+        <img src="biryani.html" alt="Hyderabadi Biryani">
+        <div class="food-info">
+          <h3>Hyderabadi Biryani</h3>
+          <p>Flavorsome and aromatic rice dish.</p>
+          <button>Order Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 ExploreKro. All rights reserved.</p>
+  </footer>
+</body>
+</html>

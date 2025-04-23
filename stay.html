@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rent Cars - ExploreKro</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(90deg,#fe0558, #1d00f8);
+      background-size: 400% 400%; /* For smooth animation */
+      animation: colorChange 10s infinite;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Animation Keyframes */
+    @keyframes colorChange {
+      0% {
+        background-position: 0% 50%;
+      }
+      25% {
+        background-position: 50% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      75% {
+        background-position: 50% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    header {
+      background: linear-gradient(90deg,#fe0558, #1d00f8);
+      color: white;
+      padding: 1rem 0;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-links button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .nav-links button:hover {
+      color: #ffcc00;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .search-bar input {
+      padding: 0.5rem;
+      border: none;
+      border-radius: 20px;
+      width: 200px;
+      outline: none;
+    }
+
+    .search-bar button {
+      background: #ffcc00;
+      border: none;
+      border-radius: 20px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .search-bar button:hover {
+      background: #ffc107;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #fff;
+      font-size: 2rem;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    }
+
+    .stays {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .stay-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+
+    .stay-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .stay-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .stay-info {
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stay-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #d84315;
+    }
+
+    .stay-info p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 1rem;
+    }
+
+    .stay-info button {
+      background: linear-gradient(90deg, #ff6f61, #d84315);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .stay-info button:hover {
+      background: linear-gradient(90deg, #d84315, #bf360c);
+      transform: scale(1.1);
+    }
+
+    footer {
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <div class="logo">ExploreKro</div>
+      <div class="search-bar">
+        <input type="text" placeholder="Search categories...">
+        <button>Search</button>
+      </div>
+      <div class="nav-links">
+        <button onclick="window.location.href='bikes.html'" class="category-info button">Bikes</button>
+        <button onclick="window.location.href='stay.html'" class="category-info button">Stay</button>
+        <button onclick="window.location.href='foods.html'" class="category-info button">Foods</button>
+      </div>
+    </div>
+  </header>
+  <div class="container">
+    <h1>Find the Perfect Stay</h1>
+    <div class="stays">
+      <!-- Stay Card 1 -->
+      <div class="stay-card">
+        <img src="beach.html" alt="Beachside Resort">
+        <div class="stay-info">
+          <h3>Beachside Resort</h3>
+          <p>Relax by the waves in Goa.</p>
+          <button>Book Now</button>
+        </div>
+      </div>
+      <!-- Stay Card 2 -->
+      <div class="stay-card">
+        <img src="mountain.html" alt="Mountain Cabin">
+        <div class="stay-info">
+          <h3>Mountain Cabin</h3>
+          <p>Serenity in the Himalayas.</p>
+          <button>Book Now</button>
+        </div>
+      </div>
+      <!-- Stay Card 3 -->
+      <div class="stay-card">
+        <img src="urban.html" alt="Urban Apartment">
+        <div class="stay-info">
+          <h3>Urban Apartment</h3>
+          <p>Comfort and style in Mumbai.</p>
+          <button>Book Now</button>
+        </div>
+      </div>
+      <!-- Stay Card 4 -->
+      <div class="stay-card">
+        <img src="jungle.html" alt="Jungle Lodge">
+        <div class="stay-info">
+          <h3>Jungle Lodge</h3>
+          <p>Adventure in Kerala's forests.</p>
+          <button>Book Now</button>
+        </div>
+      </div>
+      <!-- Stay Card 5 -->
+      <div class="stay-card">
+        <img src="lvilla.html" alt="Luxury Villa">
+        <div class="stay-info">
+          <h3>Luxury Villa</h3>
+          <p>Experience opulence in Udaipur.</p>
+          <button>Book Now</button>
+        </div>
+      </div>
+      <!-- Stay Card 6 -->
+      <div class="stay-card">
+        <img src="desert.html" alt="Desert Camp">
+        <div class="stay-info">
+          <h3>Desert Camp</h3>
+          <p>Stay under the stars in Jaisalmer.</p>
+          <button>Book Now</button>
+        </div>
+      </div>
+      <!-- Stay Card 7 -->
+      <div class="stay-card">
+        <img src="hill.html" alt="Hilltop Retreat">
+        <div class="stay-info">
+          <h3>Hilltop Retreat</h3>
+          <p>Breathtaking views in Ooty.</p>
+          <button>Book Now</button>
+        </div>
+      </div>
+      <!-- Stay Card 8 -->
+      <div class="stay-card">
+        <img src="farmstay.html" alt="Farm Stay">
+        <div class="stay-info">
+          <h3>Farm Stay</h3>
+          <p>Reconnect with nature in Punjab.</p>
+          <button>Book Now
