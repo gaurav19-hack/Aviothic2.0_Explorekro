@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Rent Cars - ExploreKro</title>
   <style>
-    /* Reset */
     * {
       margin: 0;
       padding: 0;
@@ -15,29 +14,16 @@
     body {
       font-family: 'Arial', sans-serif;
       background: linear-gradient(90deg,#fe0558, #1d00f8);
-      background-size: 400% 400%; /* For smooth animation */
+      background-size: 400% 400%;
       animation: colorChange 10s infinite;
       color: #333;
       line-height: 1.6;
     }
 
-    /* Animation Keyframes */
     @keyframes colorChange {
-      0% {
-        background-position: 0% 50%;
-      }
-      25% {
-        background-position: 50% 50%;
-      }
-      50% {
-        background-position: 100% 50%;
-      }
-      75% {
-        background-position: 50% 50%;
-      }
-      100% {
-        background-position: 0% 50%;
-      }
+      0%, 100% { background-position: 0% 50%; }
+      25%, 75% { background-position: 50% 50%; }
+      50% { background-position: 100% 50%; }
     }
 
     header {
@@ -59,7 +45,6 @@
     .logo {
       font-size: 1.8rem;
       font-weight: bold;
-      letter-spacing: 1px;
     }
 
     .nav-links {
@@ -187,10 +172,6 @@
       padding: 1rem;
       margin-top: 2rem;
     }
-
-    footer p {
-      font-size: 0.9rem;
-    }
   </style>
 </head>
 <body>
@@ -198,86 +179,117 @@
     <div class="navbar">
       <div class="logo">ExploreKro</div>
       <div class="search-bar">
-        <input type="text" placeholder="Search categories...">
-        <button>Search</button>
+        <input type="text" id="searchInput" placeholder="Search categories...">
+        <button onclick="searchStays()">Search</button>
       </div>
       <div class="nav-links">
-        <button onclick="window.location.href='bikes.html'" class="category-info button">Bikes</button>
-        <button onclick="window.location.href='stay.html'" class="category-info button">Stay</button>
-        <button onclick="window.location.href='foods.html'" class="category-info button">Foods</button>
+        <button onclick="window.location.href='bikes.html'">Bikes</button>
+        <button onclick="window.location.href='stay.html'">Stay</button>
+        <button onclick="window.location.href='foods.html'">Foods</button>
       </div>
     </div>
   </header>
+
   <div class="container">
     <h1>Find the Perfect Stay</h1>
-    <div class="stays">
-      <!-- Stay Card 1 -->
+    <div class="stays" id="stayContainer">
+      <!-- Example Stay Card -->
       <div class="stay-card">
-        <img src="beach.html" alt="Beachside Resort">
+        <img src="../static/images/beach.jpg" alt="Beach Resort" />
         <div class="stay-info">
           <h3>Beachside Resort</h3>
           <p>Relax by the waves in Goa.</p>
-          <button>Book Now</button>
+          <button onclick="bookStay('Beachside Resort')">Book Now</button>
         </div>
       </div>
-      <!-- Stay Card 2 -->
+
       <div class="stay-card">
-        <img src="mountain.html" alt="Mountain Cabin">
+        <img src="../static/images/mountain.jpg" alt="Mountain Cabin" />
         <div class="stay-info">
           <h3>Mountain Cabin</h3>
           <p>Serenity in the Himalayas.</p>
-          <button>Book Now</button>
+          <button onclick="bookStay('Mountain Cabin')">Book Now</button>
         </div>
       </div>
-      <!-- Stay Card 3 -->
+
       <div class="stay-card">
-        <img src="urban.html" alt="Urban Apartment">
+        <img src="../static/images/urban.jpg" alt="Urban Apartment" />
         <div class="stay-info">
           <h3>Urban Apartment</h3>
           <p>Comfort and style in Mumbai.</p>
-          <button>Book Now</button>
+          <button onclick="bookStay('Urban Apartment')">Book Now</button>
         </div>
       </div>
-      <!-- Stay Card 4 -->
+
       <div class="stay-card">
-        <img src="jungle.html" alt="Jungle Lodge">
+        <img src="../static/images/jungle.jpg" alt="Jungle Lodge" />
         <div class="stay-info">
           <h3>Jungle Lodge</h3>
           <p>Adventure in Kerala's forests.</p>
-          <button>Book Now</button>
+          <button onclick="bookStay('Jungle Lodge')">Book Now</button>
         </div>
       </div>
-      <!-- Stay Card 5 -->
+
       <div class="stay-card">
-        <img src="lvilla.html" alt="Luxury Villa">
+        <img src="../static/images/lvilla.jpg" alt="Luxury Villa" />
         <div class="stay-info">
           <h3>Luxury Villa</h3>
           <p>Experience opulence in Udaipur.</p>
-          <button>Book Now</button>
+          <button onclick="bookStay('Luxury Villa')">Book Now</button>
         </div>
       </div>
-      <!-- Stay Card 6 -->
+
       <div class="stay-card">
-        <img src="desert.html" alt="Desert Camp">
+        <img src="../static/images/desert.jpg" alt="Desert Camp" />
         <div class="stay-info">
           <h3>Desert Camp</h3>
           <p>Stay under the stars in Jaisalmer.</p>
-          <button>Book Now</button>
+          <button onclick="bookStay('Desert Camp')">Book Now</button>
         </div>
       </div>
-      <!-- Stay Card 7 -->
+
       <div class="stay-card">
-        <img src="hill.html" alt="Hilltop Retreat">
+        <img src="../static/images/hill.jpg" alt="Hilltop Retreat" />
         <div class="stay-info">
           <h3>Hilltop Retreat</h3>
           <p>Breathtaking views in Ooty.</p>
-          <button>Book Now</button>
+          <button onclick="bookStay('Hilltop Retreat')">Book Now</button>
         </div>
       </div>
-      <!-- Stay Card 8 -->
+
       <div class="stay-card">
-        <img src="farmstay.html" alt="Farm Stay">
+        <img src="../static/images/farmstay.jpg" alt="Farm Stay" />
         <div class="stay-info">
           <h3>Farm Stay</h3>
           <p>Reconnect with nature in Punjab.</p>
-          <button>Book Now
+          <button onclick="bookStay('Farm Stay')">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 ExploreKro. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function bookStay(name) {
+      alert(`Thank you for choosing ${name}! Booking functionality coming soon.`);
+      // You can redirect to booking page here:
+      // window.location.href = `booking.html?stay=${encodeURIComponent(name)}`;
+    }
+
+    function searchStays() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const stays = document.querySelectorAll(".stay-card");
+
+      stays.forEach((card) => {
+        const title = card.querySelector("h3").innerText.toLowerCase();
+        const desc = card.querySelector("p").innerText.toLowerCase();
+        const match = title.includes(query) || desc.includes(query);
+        card.style.display = match ? "block" : "none";
+      });
+    }
+  </script>
+</body>
+</html>

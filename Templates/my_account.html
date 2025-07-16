@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Account - ExploreKro</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+
+    header {
+      background: #007BFF;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background: #0056b3;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 15px 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: background 0.3s ease;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .account-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 40px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 220px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card a {
+      text-decoration: none;
+      color: #007BFF;
+      font-weight: bold;
+    }
+
+    .card a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #222;
+      color: white;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>My Account</h1>
+    <p>Manage your ExploreKro profile and activities</p>
+  </header>
+
+  <!-- Navigation bar -->
+  <nav>
+    <a href="/account">Account Info</a>
+    <a href="/orders">My Orders</a>
+    <a href="/bookings">My Bookings</a>
+    <a href="/settings">Settings</a>
+    <a href="/payment">Payment Options</a>
+    <a href="/logout">Logout</a>
+  </nav>
+
+  <div class="account-container">
+
+    <div class="card">
+      <h3>Account Info</h3>
+      <p>View and manage your account details.</p>
+      <a href="/account">Go</a>
+    </div>
+
+    <div class="card">
+      <h3>My Orders</h3>
+      <p>See all your past service orders.</p>
+      <a href="/orders">Go</a>
+    </div>
+
+    <div class="card">
+      <h3>My Bookings</h3>
+      <p>Manage bookings for stays, food, etc.</p>
+      <a href="/bookings">Go</a>
+    </div>
+
+    <div class="card">
+      <h3>Settings</h3>
+      <p>Update your password or email.</p>
+      <a href="/settings">Go</a>
+    </div>
+
+    <div class="card">
+      <h3>Payment Options</h3>
+      <p>Add or edit your payment methods.</p>
+      <a href="/payment">Go</a>
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2025 ExploreKro. All Rights Reserved.
+  </footer>
+
+</body>
+</html>

@@ -193,7 +193,7 @@
   <h1>Available Cars for Rent</h1>
   <div class="cars">
     <div class="car-card">
-      <img src="verna.html" alt="Sedan">
+      <img src="../static/images/verna.jpg" alt="Bikes" class="category-image" />
       <div class="car-info">
         <h3>Sedan</h3>
         <p>Comfortable for city drives.</p>
@@ -201,7 +201,7 @@
       </div>
     </div>
     <div class="car-card">
-      <img src="fortuner.html" alt="SUV">
+      <img src="../static/images/fortuner.jpg" alt="Bikes" class="category-image" />
       <div class="car-info">
         <h3>SUV</h3>
         <p>Perfect for long trips.</p>
@@ -209,7 +209,7 @@
       </div>
     </div>
     <div class="car-card">
-      <img src="luxury.html" alt="Luxury Car">
+      <img src="../static/images/luxury.jpg" alt="Luxury Car" class="category-image" />
       <div class="car-info">
         <h3>Luxury Car</h3>
         <p>Top-tier elegance.</p>
@@ -217,7 +217,7 @@
       </div>
     </div>
     <div class="car-card">
-      <img src="sports.html" alt="Sports Car">
+      <img src="../static/images/sports.jpg" alt="Sports Car" class="category-image" />
       <div class="car-info">
         <h3>Sports Car</h3>
         <p>Speed and performance.</p>
@@ -225,7 +225,7 @@
       </div>
     </div>
     <div class="car-card">
-      <img src="electric.html" alt="Electric Car">
+      <img src="../static/images/electric.jpg" alt="Electric Car" class="category-image" />
       <div class="car-info">
         <h3>Electric Car</h3>
         <p>Eco-friendly innovation.</p>
@@ -233,7 +233,7 @@
       </div>
     </div>
     <div class="car-card">
-      <img src="pickup.html" alt="Pickup Truck">
+      <img src="../static/images/pickup.jpg" alt="Pickup Truck" class="category-image" />
       <div class="car-info">
         <h3>Pickup Truck</h3>
         <p>Heavy-duty and reliable.</p>
@@ -241,7 +241,7 @@
       </div>
     </div>
     <div class="car-card">
-      <img src="vintage.jpg" alt="Vintage Car">
+      <img src="../static/images/vintage.jpg" alt="Vintage" class="category-image" />
       <div class="car-info">
         <h3>Vintage Car</h3>
         <p>Classic luxury.</p>
@@ -249,7 +249,7 @@
       </div>
     </div>
     <div class="car-card">
-      <img src="hatch.html" alt="Hatchback">
+      <img src="../static/images/hatch.jpg" alt="Hatchback" class="category-image" />
       <div class="car-info">
         <h3>Hatchback</h3>
         <p>Compact and efficient.</p>
@@ -262,6 +262,26 @@
 <footer>
   <p>&copy; 2024 ExploreKro. All rights reserved.</p>
 </footer>
+<script>
+  // Rent Now button click
+  document.querySelectorAll(".car-info button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const carType = btn.parentElement.querySelector("h3").innerText;
+      alert(`You have selected to rent a ${carType}. Booking feature coming soon!`);
+    });
+  });
+
+  // Optional: Search button action (currently does nothing)
+  document.querySelector(".search-bar button").addEventListener("click", () => {
+    const query = document.querySelector(".search-bar input").value.trim();
+    if (query) {
+      alert(`Search feature is not implemented. You searched for: ${query}`);
+    } else {
+      alert("Please enter a search term.");
+    }
+  });
+</script>
+
 
 </body>
 </html>

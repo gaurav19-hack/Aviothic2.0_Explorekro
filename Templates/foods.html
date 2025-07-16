@@ -195,67 +195,67 @@
     <div class="foods">
       <!-- Food Cards -->
       <div class="food-card">
-        <img src="punjavi.html" alt="Punjabi Thali">
+        <img src="../static/images/punjavi.jpg" alt="Punjabi Thali" class="category-image" />
         <div class="food-info">
           <h3>Punjabi Thali</h3>
           <p>Authentic flavors from Punjab.</p>
-          <button>Order Now</button>
+          <button onclick="submitOrder('Punjabi Thali')">Order Now</button>
         </div>
       </div>
       <div class="food-card">
-        <img src="spice.html" alt="Goan Seafood">
+        <img src="../static/images/spice.jpg" alt="Goan Seafood" class="category-image" />
         <div class="food-info">
           <h3>Goan Seafood</h3>
           <p>Fresh catch with coastal spices.</p>
-          <button>Order Now</button>
+          <button onclick="submitOrder('Goan Seafood')">Order Now</button>
         </div>
       </div>
       <div class="food-card">
-        <img src="rajast.html" alt="Rajasthani Dal Baati">
+        <img src="../static/images/rajast.jpg" alt="Rajasthani Dal Baati" class="category-image" />
         <div class="food-info">
           <h3>Rajasthani Dal Baati</h3>
           <p>Rustic and hearty delicacy.</p>
-          <button>Order Now</button>
+          <button onclick="submitOrder('Rajasthani Dal Baati')">Order Now</button>
         </div>
       </div>
       <div class="food-card">
-        <img src="bengali1.html" alt="Bengali Sweets">
+        <img src="../static/images/bengali1.jpg" alt="Bengali Sweets" class="category-image" />
         <div class="food-info">
           <h3>Bengali Sweets</h3>
           <p>Indulge in traditional desserts.</p>
-          <button>Order Now</button>
+          <button onclick="submitOrder('Bengali Sweets')">Order Now</button>
         </div>
       </div>
       <div class="food-card">
-        <img src="dosa.html" alt="South Indian Dosa">
+        <img src="../static/images/dosa.jpg" alt="South Indian Dosa" class="category-image"/>
         <div class="food-info">
           <h3>South Indian Dosa</h3>
           <p>Crispy delight from the south.</p>
-          <button>Order Now</button>
+          <button onclick="submitOrder('South Indian Dosa')">Order Now</button>
         </div>
       </div>
       <div class="food-card">
-        <img src="rogan.html" alt="Kashmiri Rogan Josh">
+        <img src="../static/images/rogan.jpg" alt="Kashmiri Rogan Josh" class="category-image" />
         <div class="food-info">
           <h3>Kashmiri Rogan Josh</h3>
           <p>Aromatic lamb curry.</p>
-          <button>Order Now</button>
+          <button onclick="submitOrder('Kashmiri Rogan Josh')">Order Now</button>
         </div>
       </div>
       <div class="food-card">
-        <img src="vada.html" alt="Mumbai Vada Pav">
+        <img src="../static/images/vada.jpg" alt="Mumbai Vada Pav" class="category-image" />
         <div class="food-info">
           <h3>Mumbai Vada Pav</h3>
           <p>Street food at its best.</p>
-          <button>Order Now</button>
+          <button onclick="submitOrder('Mumbai Vada Pav')">Order Now</button>
         </div>
       </div>
       <div class="food-card">
-        <img src="biryani.html" alt="Hyderabadi Biryani">
+        <img src="../static/images/biryani.jpg" alt="Hyderabadi Biryani" class="category-image" />
         <div class="food-info">
           <h3>Hyderabadi Biryani</h3>
           <p>Flavorsome and aromatic rice dish.</p>
-          <button>Order Now</button>
+          <button onclick="submitOrder('Hyderabadi Biryani')">Order Now</button>
         </div>
       </div>
     </div>
@@ -264,5 +264,52 @@
   <footer>
     <p>&copy; 2024 ExploreKro. All rights reserved.</p>
   </footer>
+
+  <script>
+    function submitOrder(foodName) {
+      const userName = prompt("Please enter your name to place the order:");
+      if (!userName) {
+        alert("Order cancelled. Name is required.");
+        return;
+      }
+
+      const orderDetails = {
+        user: userName,
+        food: foodName,
+        time: new Date().toISOString(),
+      };
+
+      // You will replace this URL with your Flask route later
+      fetch("/place-order", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(orderDetails),
+      })
+      .then(response => {
+        if (!response.ok) throw new Error("Network error");
+        return response.json();
+      })
+      .then(data => {
+        alert(`Thank you, ${userName}! Your order for "${foodName}" was placed successfully.`);
+        console.log("Order received:", data);
+      })
+      .catch(error => {
+        alert("Failed to place order. Please try again.");
+        console.error("Error placing order:", error);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const orderButtons = document.querySelectorAll(".food-info button");
+      orderButtons.forEach(button => {
+        button.addEventListener("click", () => {
+          const foodName = button.closest(".food-info").querySelector("h3").textContent;
+          submitOrder(foodName);
+        });
+      });
+    });
+  </script>
 </body>
 </html>

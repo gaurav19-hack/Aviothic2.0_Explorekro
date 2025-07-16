@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bookings - ExploreKro</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(90deg, #fe0558, #1d00f8);
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #fff;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      background: #007BFF;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      background: #0056b3;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 3rem auto;
+      background: white;
+      color: #333;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #0056b3;
+    }
+
+    form {
+      margin-bottom: 2rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.5rem;
+      margin: 0.5rem 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #0056b3;
+      color: white;
+      padding: 0.7rem 1.2rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #003f7f;
+    }
+
+    .section {
+      margin-top: 2rem;
+    }
+
+    .entry {
+      border-bottom: 1px solid #ddd;
+      padding: 1rem 0;
+    }
+
+    .entry:last-child {
+      border-bottom: none;
+    }
+
+    .no-entries {
+      text-align: center;
+      font-style: italic;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header with navigation links -->
+  <header>
+    <h1>ExploreKro - Bookings</h1>
+    <div class="nav-links">
+      <a href="/account">Account Info</a>
+      <a href="/bookings">Bookings</a>
+      <a href="/orders">Orders</a>
+      <a href="/settings">Settings</a>
+      <a href="/payment">Payment</a>
+    </div>
+  </header>
+
+  <!-- Bookings Content -->
+  <div class="container">
+    <h2>Your Bookings</h2>
+
+    <!-- Booking Form -->
+    <form id="booking-form">
+      <label for="service">Service</label>
+      <input type="text" name="service" id="service" placeholder="Enter service (e.g., Stay - Hotel Taj)" required>
+
+      <label for="date">Booking Date</label>
+      <input type="date" name="date" id="date" required>
+
+      <button type="submit">Add Booking</button>
+    </form>
+
+    <!-- Bookings Section -->
+    <div class="section">
+      <h3>Current Bookings</h3>
+      <div id="bookings-list"></div>
+    </div>
+
+    <!-- Rent Now Section -->
+    <div class="section">
+      <h3>Your Rent Now Items</h3>
+      <div id="rent-now-list"></div>
+    </div>
+  </div>
+
+<script>
+  // Fetch bookings when page loads
+document.addEventListener('DOMContentLoaded', () => {
+    fetchBookings();
+});
+
+// Fetch bookings from API
+function fetchBookings() {
+    fetch('/api/bookings')
+        .then(response => {
+            if (!response.ok) throw new Error('Network response was not ok');
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                renderBookings(data.bookings);
+            } else {
+                showError(data.message || 'Failed to fetch bookings');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showError('Failed to load bookings. Please try again.');
+        });
+}
+
+// Render bookings to the page
+function renderBookings(bookings) {
+    const bookingsList = document.getElementById('bookings-list');
+    bookingsList.innerHTML = '';
+
+    if (bookings.length === 0) {
+        bookingsList.innerHTML = '<p class="no-entries">No bookings found.</p>';
+        return;
+    }
+
+    bookings.forEach(booking => {
+        const bookingElement = document.createElement('div');
+        bookingElement.className = 'entry';
+        bookingElement.innerHTML = `
+            <h3>${booking.type}</h3>
+            <p>${booking.details || 'No additional details'}</p>
+            <p><strong>Date:</strong> ${booking.date}</p>
+            <div class="booking-actions">
+                <button onclick="editBooking(${booking.id})">Edit</button>
+                <button onclick="deleteBooking(${booking.id})">Delete</button>
+            </div>
+        `;
+        bookingsList.appendChild(bookingElement);
+    });
+}
+
+// Handle form submission
+document.getElementById('booking-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const bookingData = {
+        type: document.getElementById('service').value,
+        details: document.getElementById('details').value,
+        date: document.getElementById('date').value
+    };
+
+    fetch('/api/bookings', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(bookingData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Booking created successfully!');
+            document.getElementById('booking-form').reset();
+            fetchBookings();
+        } else {
+            showError(data.message || 'Failed to create booking');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showError('Failed to create booking. Please try again.');
+    });
+});
+
+// Edit booking
+function editBooking(bookingId) {
+    fetch(`/api/bookings/${bookingId}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const booking = data.booking;
+                document.getElementById('service').value = booking.type;
+                document.getElementById('details').value = booking.details;
+                document.getElementById('date').value = booking.date;
+                
+                // Change form to update mode
+                const form = document.getElementById('booking-form');
+                form.dataset.editId = bookingId;
+                form.querySelector('button[type="submit"]').textContent = 'Update Booking';
+                
+                // Remove previous submit event and add update handler
+                form.onsubmit = function(e) {
+                    e.preventDefault();
+                    updateBooking(bookingId);
+                };
+            } else {
+                showError(data.message || 'Failed to load booking details');
+            }
+        });
+}
+
+// Update booking
+function updateBooking(bookingId) {
+    const bookingData = {
+        type: document.getElementById('service').value,
+        details: document.getElementById('details').value,
+        date: document.getElementById('date').value
+    };
+
+    fetch(`/api/bookings/${bookingId}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(bookingData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Booking updated successfully!');
+            resetForm();
+            fetchBookings();
+        } else {
+            showError(data.message || 'Failed to update booking');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showError('Failed to update booking. Please try again.');
+    });
+}
+
+// Delete booking
+function deleteBooking(bookingId) {
+    if (confirm('Are you sure you want to delete this booking?')) {
+        fetch(`/api/bookings/${bookingId}`, {
+            method: 'DELETE'
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Booking deleted successfully!');
+                fetchBookings();
+            } else {
+                showError(data.message || 'Failed to delete booking');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showError('Failed to delete booking. Please try again.');
+        });
+    }
+}
+
+// Reset form to create mode
+function resetForm() {
+    const form = document.getElementById('booking-form');
+    form.reset();
+    delete form.dataset.editId;
+    form.querySelector('button[type="submit"]').textContent = 'Add Booking';
+    form.onsubmit = function(e) {
+        e.preventDefault();
+        submitBooking();
+    };
+}
+
+// Show error message
+function showError(message) {
+    const errorElement = document.createElement('div');
+    errorElement.className = 'flash flash-danger';
+    errorElement.textContent = message;
+    document.querySelector('.container').prepend(errorElement);
+    
+    setTimeout(() => {
+        errorElement.remove();
+    }, 5000);
+}
+</script>
+</body>
+</html>

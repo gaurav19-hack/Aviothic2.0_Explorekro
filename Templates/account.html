@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Account Details - ExploreKro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(90deg, #fe0558, #1d00f8);
+      padding: 0;
+      margin: 0;
+      color: #333;
+    }
+
+    header {
+      background-color: #fff;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      background: #007BFF;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      background: #0056b3;
+    }
+
+    .container {
+      max-width: 900px;
+      background-color: #ffffff;
+      margin: 40px auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .profile-img {
+      flex: 1 1 200px;
+      text-align: center;
+    }
+
+    .profile-img img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #007BFF;
+      transition: transform 0.3s ease;
+    }
+
+    .profile-img img:hover {
+      transform: scale(1.05);
+    }
+
+    .details {
+      flex: 2 1 400px;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #007BFF;
+    }
+
+    .info-group {
+      margin-bottom: 15px;
+    }
+
+    .label {
+      font-weight: 600;
+      color: #444;
+      font-size: 0.95rem;
+    }
+
+    .value {
+      color: #333;
+      background: #f1f5ff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-top: 5px;
+      font-size: 1rem;
+    }
+
+    .actions {
+      margin-top: 30px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .actions a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #007bff, #0056b3);
+      color: white;
+      font-weight: 500;
+      transition: background 0.3s ease;
+    }
+
+    .actions a:hover {
+      background: linear-gradient(90deg, #0056b3, #00429c);
+    }
+
+    @media(max-width: 768px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .details {
+        text-align: center;
+      }
+
+      .info-group {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ExploreKro - Account</h1>
+    <div class="nav-links">
+      <a href="/account">Account Info</a>
+      <a href="/bookings">Bookings</a>
+      <a href="/orders">Orders</a>
+      <a href="/settings">Settings</a>
+      <a href="/payment">Payment</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="profile-img">
+      <img src="../static/images/myimagee.html.jpg" alt="User Photo">
+    </div>
+
+    <div class="details">
+      <div class="section-title">Account Information</div>
+
+      <div class="info-group">
+        <div class="label">Full Name</div>
+        <div class="value">Gaurav Gupta</div>
+      </div>
+
+      <div class="info-group">
+        <div class="label">Username</div>
+        <div class="value">gaurav19</div>
+      </div>
+
+      <div class="info-group">
+        <div class="label">Email</div>
+        <div class="value">241092@gmail.com</div>
+      </div>
+
+      <div class="info-group">
+        <div class="label">Phone Number</div>
+        <div class="value">9621765657</div>
+      </div>
+
+      <div class="info-group">
+        <div class="label">Address</div>
+        <div class="value">Chakeri, Kanpur 208008 UP</div>
+      </div>
+
+      <div class="info-group">
+        <div class="label">Profession</div>
+        <div class="value">Student</div>
+      </div>
+
+      <div class="info-group">
+        <div class="label">User Role</div>
+        <div class="value">Customer</div>
+      </div>
+
+      <div class="info-group">
+        <div class="label">Member Since</div>
+        <div class="value">22 October 2024</div>
+      </div>
+
+      <div class="actions">
+        <a href="/settings">Edit Profile</a>
+        <a href="/logout">Logout</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,17 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>ExploreKro - Categories</title>
   <style>
-    /* Reset */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    /* All your existing CSS remains unchanged */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: 'Arial', sans-serif;
       background: linear-gradient(90deg,#fe0558, #1d00f8);
@@ -20,7 +15,6 @@
       color: #333;
       line-height: 1.6;
     }
-
     @keyframes colorChange {
       0% { background-position: 0% 50%; }
       25% { background-position: 50% 50%; }
@@ -28,14 +22,12 @@
       75% { background-position: 50% 50%; }
       100% { background-position: 0% 50%; }
     }
-
     header {
       background: linear-gradient(90deg,#fe0558, #1d00f8);
       color: white;
       padding: 1rem 0;
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     }
-
     .navbar {
       display: flex;
       justify-content: space-between;
@@ -44,19 +36,12 @@
       margin: 0 auto;
       padding: 0 1rem;
     }
-
-    .logo {
-      font-size: 1.8rem;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-
+    .logo { font-size: 1.8rem; font-weight: bold; letter-spacing: 1px; }
     .nav-links {
       display: flex;
       align-items: center;
       gap: 1.5rem;
     }
-
     .nav-links button {
       background: none;
       border: none;
@@ -65,17 +50,12 @@
       cursor: pointer;
       transition: color 0.3s;
     }
-
-    .nav-links button:hover {
-      color: #ffcc00;
-    }
-
+    .nav-links button:hover { color: #ffcc00; }
     .search-bar {
       display: flex;
       align-items: center;
       gap: 0.5rem;
     }
-
     .search-bar input {
       padding: 0.5rem;
       border: none;
@@ -83,7 +63,6 @@
       width: 200px;
       outline: none;
     }
-
     .search-bar button {
       background: #ffcc00;
       border: none;
@@ -92,16 +71,11 @@
       cursor: pointer;
       transition: background 0.3s;
     }
-
-    .search-bar button:hover {
-      background: #ffc107;
-    }
-
+    .search-bar button:hover { background: #ffc107; }
     .account-dropdown {
       position: relative;
       display: inline-block;
     }
-
     .account-btn {
       background: none;
       border: none;
@@ -110,11 +84,7 @@
       cursor: pointer;
       transition: color 0.3s;
     }
-
-    .account-btn:hover {
-      color: #ffcc00;
-    }
-
+    .account-btn:hover { color: #ffcc00; }
     .dropdown-content {
       display: none;
       position: absolute;
@@ -127,7 +97,6 @@
       right: 0;
       padding: 0.5rem 0;
     }
-
     .dropdown-content a {
       color: #333;
       padding: 0.8rem 1.2rem;
@@ -136,15 +105,8 @@
       font-size: 0.95rem;
       transition: background 0.3s;
     }
-
-    .dropdown-content a:hover {
-      background-color: #f1f1f1;
-    }
-
-    .account-dropdown:hover .dropdown-content {
-      display: block;
-    }
-
+    .dropdown-content a:hover { background-color: #f1f1f1; }
+    .account-dropdown:hover .dropdown-content { display: block; }
     .description {
       text-align: center;
       padding: 2rem 1rem;
@@ -154,31 +116,26 @@
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
       border-radius: 8px;
     }
-
     .description h2 {
       font-size: 2rem;
       margin-bottom: 1rem;
       color: #0056b3;
     }
-
     .description p {
       font-size: 1rem;
       line-height: 1.6;
       color: #555;
     }
-
     .container {
       max-width: 1200px;
       margin: 2rem auto;
       padding: 1rem;
     }
-
     .categories {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 2rem;
     }
-
     .category-card {
       position: relative;
       background: white;
@@ -188,28 +145,23 @@
       text-align: center;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-
     .category-card:hover {
       transform: translateY(-10px);
       box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
     }
-
     .category-image {
       width: 100%;
       height: 200px;
       object-fit: cover;
     }
-
     .category-info {
       padding: 1.5rem;
     }
-
     .category-info h3 {
       font-size: 1.5rem;
       margin-bottom: 1rem;
       color: #0056b3;
     }
-
     .category-info button {
       background: linear-gradient(90deg, #007bff, #0056b3);
       color: white;
@@ -220,12 +172,10 @@
       font-size: 1rem;
       transition: background 0.3s ease, transform 0.2s ease;
     }
-
     .category-info button:hover {
       background: linear-gradient(90deg, #0056b3, #003f7f);
       transform: scale(1.1);
     }
-
     .scrolling-boxes {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -233,7 +183,6 @@
       margin: 3rem auto;
       padding: 1rem;
     }
-
     .scrolling-box {
       background: white;
       border-radius: 12px;
@@ -242,24 +191,20 @@
       transition: transform 0.3s, box-shadow 0.3s;
       text-align: center;
     }
-
     .scrolling-box:hover {
       transform: scale(1.05);
       box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
     }
-
     .scrolling-box h3 {
       font-size: 1.8rem;
       color: #0056b3;
       margin-bottom: 1rem;
     }
-
     .scrolling-box p {
       font-size: 1rem;
       line-height: 1.6;
       color: #555;
     }
-
     footer {
       background: black;
       color: white;
@@ -267,7 +212,6 @@
       padding: 1rem;
       margin-top: 2rem;
     }
-
     footer p {
       font-size: 0.9rem;
     }
@@ -278,20 +222,20 @@
     <div class="navbar">
       <div class="logo">ExploreKro</div>
       <div class="search-bar">
-        <input type="text" placeholder="Search categories...">
-        <button>Search</button>
+        <input type="text" id="searchInput" placeholder="Search categories..." />
+        <button onclick="filterCategories()">Search</button>
       </div>
       <div class="nav-links">
-        <button>Cart</button>
-        <button onclick="window.location.href='logine.html'">Login</button>
+        <button onclick="window.location.href='/cart'">Cart</button>
+        <button onclick="window.location.href='/login'">Login</button>
         <div class="account-dropdown">
           <button class="account-btn">My Account</button>
           <div class="dropdown-content">
-            <a href="#">Account</a>
-            <a href="#">Orders</a>
-            <a href="#">Bookings</a>
-            <a href="#">Payment Options</a>
-            <a href="#">Settings</a>
+            <a href="account.html">Account</a>
+            <a href="orders.html">Orders</a>
+            <a href="bookings.html">Bookings</a>
+            <a href="payment.html">Payment Options</a>
+            <a href="setting.html">Settings</a>
           </div>
         </div>
       </div>
@@ -300,41 +244,42 @@
 
   <div class="description">
     <h2>ExploreMore</h2>
-    <p>Welcome to ExploreKro! Discover a world of convenience and excitement with our curated 
-      categories. Whether you're looking for stays, food, bikes, or cars, we have you covered. 
-      Experience seamless browsing, secure bookings, and a user-friendly interface tailored 
+    <p>
+      Welcome to ExploreKro! Discover a world of convenience and excitement with our curated
+      categories. Whether you're looking for stays, food, bikes, or cars, we have you covered.
+      Experience seamless browsing, secure bookings, and a user-friendly interface tailored
       to your needs. Start exploring now!
     </p>
   </div>
 
   <div class="container">
     <div class="categories">
-      <div class="category-card">
-        <img src="stayp.html" alt="Stays" class="category-image">   
-        <div class="category-info">         
+      <div class="category-card" data-category="stays">
+        <img src="{{ url_for('static', filename='images/stayp.jpg') }}" alt="Stays" class="category-image" />
+        <div class="category-info">
           <h3>Stays</h3>
-          <button onclick="window.location.href='stay.html'" class="category-info button">Explore</button>          
+          <button onclick="window.location.href='/stay'" class="category-info button">Explore</button>
         </div>
       </div>
-      <div class="category-card">
-        <img src="foodp.html" alt="Food" class="category-image">
+      <div class="category-card" data-category="food">
+        <img src="{{ url_for('static', filename='images/foodp.jpg') }}" alt="Food" class="category-image" />
         <div class="category-info">
           <h3>Food</h3>
-          <button onclick="window.location.href='foods.html'" class="category-info button">Explore</button>
+          <button onclick="window.location.href='/foods'" class="category-info button">Explore</button>
         </div>
       </div>
-      <div class="category-card">
-        <img src="bikep.html" alt="Bikes" class="category-image">
+      <div class="category-card" data-category="bikes">
+        <img src="{{ url_for('static', filename='images/bikep.jpg') }}" alt="Bikes" class="category-image" />
         <div class="category-info">
           <h3>Bikes</h3>
-          <button onclick="window.location.href='bikes.html'" class="category-info button">Explore</button>
+          <button onclick="window.location.href='/bikes'" class="category-info button">Explore</button>
         </div>
       </div>
-      <div class="category-card">
-        <img src="carp.html" alt="Cars" class="category-image">
+      <div class="category-card" data-category="cars">
+        <img src="{{ url_for('static', filename='images/carp.jpeg') }}" alt="Cars" class="category-image" />
         <div class="category-info">
           <h3>Cars</h3>
-          <button onclick="window.location.href='cars.html'" class="category-info button">Explore</button>
+          <button onclick="window.location.href='/cars'" class="category-info button">Explore</button>
         </div>
       </div>
     </div>
@@ -343,26 +288,42 @@
   <div class="scrolling-boxes">
     <div class="scrolling-box">
       <h3>Convenience at Your Fingertips</h3>
-      <p>ExploreKro provides a seamless experience, combining a user-friendly interface with fast and secure browsing. Whether you're planning a trip or searching for the best deals, we've got you covered.</p>
+      <p>
+        ExploreKro provides a seamless experience, combining a user-friendly interface with fast and secure browsing. Whether you're planning a trip or searching for the best deals, we've got you covered.
+      </p>
     </div>
     <div class="scrolling-box">
       <h3>Curated Categories</h3>
-      <p>From luxurious stays to thrilling bike rides, ExploreKro offers carefully selected options to make your experience unforgettable. Every category is designed to meet your specific needs.</p>
+      <p>
+        From luxurious stays to thrilling bike rides, ExploreKro offers carefully selected options to make your experience unforgettable. Every category is designed to meet your specific needs.
+      </p>
     </div>
     <div class="scrolling-box">
       <h3>Top-notch Security</h3>
-      <p>Your safety and privacy are our priority. Enjoy secure transactions and reliable services every step of the way.</p>
+      <p>
+        Your safety and privacy are our priority. Enjoy secure transactions and reliable services every step of the way.
+      </p>
     </div>
   </div>
 
   <footer>
-    <p>Contact - <a href="mailto:sudhanshusingh69.com">sudhanshusingh69@gmail.com</a> | <a href="#">9621765657</a></p>
-    <p>Explorekro - <a href="pp.html">Privacy Policy</a> | <a href="t&s.html">Terms of Service</a></p>
+    <p>Contact - <a href="mailto:gauravgupta2723@gmail.com">gauravgupta2723@gmail.com</a> | <a href="#">9621765657</a></p>
+    <p>Explorekro - <a href="/pp">Privacy Policy</a> | <a href="/terms">Terms of Service</a></p>
   </footer>
 
   <script>
-    function exploreCategory(category) {
-      alert(`You selected the ${category} category. Stay tuned for updates!`);
+    function filterCategories() {
+      const input = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.category-card');
+
+      cards.forEach(card => {
+        const category = card.getAttribute('data-category');
+        if (category.includes(input)) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
     }
   </script>
 </body>

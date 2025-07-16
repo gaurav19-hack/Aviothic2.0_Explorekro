@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rent Now - ExploreKro</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 3rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #0056b3;
+    }
+
+    .rent-now-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .rent-now-item:last-child {
+      border-bottom: none;
+    }
+
+    button {
+      background-color: #0056b3;
+      color: white;
+      padding: 0.7rem 1.2rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #003f7f;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Your Rent Now Items</h2>
+    {% for item in rentNowItems %}
+      <div class="rent-now-item">
+        <span>{{ item.item }}</span>
+        <button>Rent Now</button>
+      </div>
+    {% else %}
+      <p>No items to rent right now.</p>
+    {% endfor %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Search | ExploreKro</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f7fb;
+      margin: 0;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 900px;
+      background: #fff;
+      margin: auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #007BFF;
+      margin-bottom: 30px;
+    }
+
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    select, input, button {
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      width: calc(33% - 20px);
+    }
+
+    button {
+      background-color: #007BFF;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .results {
+      margin-top: 30px;
+    }
+
+    .item {
+      background: #eaf3ff;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-left: 5px solid #007BFF;
+      border-radius: 8px;
+    }
+
+    .item h3 {
+      margin: 0 0 10px 0;
+    }
+
+    @media(max-width: 768px) {
+      select, input, button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>ExploreKro Search</h1>
+
+    <form id="searchForm">
+      <select id="category">
+        <option value="all">All Categories</option>
+        <option value="foods">Foods</option>
+        <option value="stays">Stays</option>
+        <option value="bikes">Bikes</option>
+        <option value="cars">Cars</option>
+      </select>
+
+      <input type="text" id="searchInput" placeholder="Enter keyword (e.g., 'pizza', 'room', 'bike')" />
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="results" id="results"></div>
+  </div>
+
+  <script>
+    const mockData = {
+      foods: [
+        { name: "Pizza", description: "Cheesy pepperoni pizza" },
+        { name: "Burger", description: "Double beef burger with fries" }
+      ],
+      stays: [
+        { name: "Farm Stay", description: "Rustic experience in Kanpur" },
+        { name: "Hotel Taj", description: "Luxury stay with spa" }
+      ],
+      bikes: [
+        { name: "Royal Enfield", description: "Classic 350 for rent" },
+        { name: "Ducati", description: "Superbike rental" }
+      ],
+      cars: [
+        { name: "Toyota Innova", description: "Spacious family car" },
+        { name: "Honda City", description: "Sedan with driver" }
+      ]
+    };
+
+    document.getElementById('searchForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const category = document.getElementById('category').value;
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const resultsContainer = document.getElementById('results');
+      resultsContainer.innerHTML = '';
+
+      let filtered = [];
+
+      if (category === 'all') {
+        for (let key in mockData) {
+          filtered.push(...mockData[key].filter(item =>
+            item.name.toLowerCase().includes(query) || item.description.toLowerCase().includes(query)
+          ));
+        }
+      } else {
+        filtered = mockData[category].filter(item =>
+          item.name.toLowerCase().includes(query) || item.description.toLowerCase().includes(query)
+        );
+      }
+
+      if (filtered.length === 0) {
+        resultsContainer.innerHTML = '<p>No results found.</p>';
+        return;
+      }
+
+      filtered.forEach(item => {
+        const div = document.createElement('div');
+        div.classList.add('item');
+        div.innerHTML = `<h3>${item.name}</h3><p>${item.description}</p>`;
+        resultsContainer.appendChild(div);
+      });
+    });
+  </script>
+
+</body>
+</html>
