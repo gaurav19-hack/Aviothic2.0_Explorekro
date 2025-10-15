@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ExploreKro Register</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
     <style>
         body {
             font-family: Arial, sans-serif;
             margin: 0;
             padding: 0;
-            background: linear-gradient(90deg, #fe0558, #1d00f8);
+            background: linear-gradient(135deg, #fe0558, #1d00f8);
         }
 
         .container {
@@ -18,48 +18,55 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            padding: 20px;
         }
 
         .register-form {
             background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
             padding: 40px;
             width: 100%;
-            max-width: 400px;
+            max-width: 450px;
             text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .register-form:hover {
+            transform: translateY(-5px);
         }
 
         .register-form h2 {
             color: #2c3e50;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
 
         .form-input {
             width: 100%;
-            padding: 12px;
-            margin: 8px 0;
-            border-radius: 4px;
-            border: 1px solid #ddd;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
             font-size: 16px;
         }
 
         .form-input:focus {
             outline: none;
             border-color: #3498db;
-            box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+            box-shadow: 0 0 8px rgba(52, 152, 219, 0.5);
         }
 
         .btn {
             background-color: #3498db;
-            color: #fff;
-            padding: 12px 20px;
+            color: white;
+            padding: 14px 0;
             border: none;
-            border-radius: 4px;
+            border-radius: 6px;
             font-size: 16px;
             cursor: pointer;
             width: 100%;
             margin-top: 20px;
+            transition: background 0.3s ease;
         }
 
         .btn:hover {
@@ -67,31 +74,33 @@
         }
 
         .login-link {
-            margin-top: 10px;
-            font-size: 14px;
             display: block;
+            margin-top: 18px;
+            font-size: 14px;
+            color: #2c3e50;
+        }
+
+        .login-link a {
             color: #3498db;
             text-decoration: none;
         }
 
-        .login-link:hover {
+        .login-link a:hover {
             text-decoration: underline;
         }
 
+        /* Flash Messages */
         .flash-message {
-            padding: 10px;
-            margin-bottom: 15px;
-            border-radius: 4px;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            font-weight: bold;
             color: white;
         }
-
-        .flash-error {
-            background-color: #e74c3c;
-        }
-
-        .flash-success {
-            background-color: #2ecc71;
-        }
+        .flash-success { background-color: #2ecc71; }
+        .flash-danger { background-color: #e74c3c; }
+        .flash-warning { background-color: #f39c12; }
+        .flash-info { background-color: #3498db; }
     </style>
 </head>
 <body>
@@ -110,15 +119,20 @@
                 {% endif %}
             {% endwith %}
 
-            <form action="/register" method="POST">
+            <!-- Registration Form -->
+            <form action="{{ url_for('register') }}" method="POST">
                 <input type="text" name="username" class="form-input" placeholder="Username" required>
                 <input type="email" name="email" class="form-input" placeholder="Email" required>
                 <input type="password" name="password" class="form-input" placeholder="Password" required>
                 <input type="password" name="confirm" class="form-input" placeholder="Confirm Password" required>
+                <input type="text" name="phone" class="form-input" placeholder="Phone (Optional)">
+                <input type="text" name="address" class="form-input" placeholder="Address (Optional)">
                 <button type="submit" class="btn">Register</button>
             </form>
 
-            <a href="{{ url_for('login') }}" class="login-link">Already have an account? Login</a>
+            <div class="login-link">
+                Already have an account? <a href="{{ url_for('login') }}">Login Here</a>
+            </div>
         </div>
     </div>
 </body>

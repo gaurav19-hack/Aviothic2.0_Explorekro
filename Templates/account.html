@@ -145,17 +145,17 @@
   <header>
     <h1>ExploreKro - Account</h1>
     <div class="nav-links">
-      <a href="/account">Account Info</a>
-      <a href="/bookings">Bookings</a>
-      <a href="/orders">Orders</a>
-      <a href="/settings">Settings</a>
-      <a href="/payment">Payment</a>
+      <a href="{{ url_for('account') }}">Account Info</a>
+      <a href="{{ url_for('bookings') }}">Bookings</a>
+      <a href="{{ url_for('orders') }}">Orders</a>
+      <a href="{{ url_for('setting') }}">Settings</a>
+      <a href="{{ url_for('payment') }}">Payment</a>
     </div>
   </header>
 
   <div class="container">
     <div class="profile-img">
-      <img src="../static/images/myimagee.html.jpg" alt="User Photo">
+      <img src="{{ url_for('static', filename='images/myimagee.jpg') }}" alt="User Photo">
     </div>
 
     <div class="details">
@@ -163,47 +163,27 @@
 
       <div class="info-group">
         <div class="label">Full Name</div>
-        <div class="value">Gaurav Gupta</div>
-      </div>
-
-      <div class="info-group">
-        <div class="label">Username</div>
-        <div class="value">gaurav19</div>
+        <div class="value">{{ user.username }}</div>
       </div>
 
       <div class="info-group">
         <div class="label">Email</div>
-        <div class="value">241092@gmail.com</div>
+        <div class="value">{{ user.email }}</div>
       </div>
 
       <div class="info-group">
         <div class="label">Phone Number</div>
-        <div class="value">9621765657</div>
+        <div class="value">{{ user.phone or 'Not Provided' }}</div>
       </div>
 
       <div class="info-group">
         <div class="label">Address</div>
-        <div class="value">Chakeri, Kanpur 208008 UP</div>
-      </div>
-
-      <div class="info-group">
-        <div class="label">Profession</div>
-        <div class="value">Student</div>
-      </div>
-
-      <div class="info-group">
-        <div class="label">User Role</div>
-        <div class="value">Customer</div>
-      </div>
-
-      <div class="info-group">
-        <div class="label">Member Since</div>
-        <div class="value">22 October 2024</div>
+        <div class="value">{{ user.address or 'Not Provided' }}</div>
       </div>
 
       <div class="actions">
-        <a href="/settings">Edit Profile</a>
-        <a href="/logout">Logout</a>
+        <a href="{{ url_for('setting') }}">Edit Profile</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
       </div>
     </div>
   </div>

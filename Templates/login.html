@@ -4,14 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ExploreKro Login</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
     <style>
-        /* Base Styles (Keep Original) */
         body {
             font-family: Arial, sans-serif;
             margin: 0;
             padding: 0;
-            background: linear-gradient(90deg, #fe0558, #1d00f8);
+            background: linear-gradient(135deg, #fe0558, #1d00f8);
         }
 
         .container {
@@ -19,48 +18,55 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            padding: 20px;
         }
 
         .login-form {
             background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
             padding: 40px;
             width: 100%;
             max-width: 400px;
             text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .login-form:hover {
+            transform: translateY(-5px);
         }
 
         .login-form h2 {
             color: #2c3e50;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
 
         .form-input {
             width: 100%;
-            padding: 12px;
-            margin: 8px 0;
-            border-radius: 4px;
-            border: 1px solid #ddd;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
             font-size: 16px;
         }
 
         .form-input:focus {
             outline: none;
             border-color: #3498db;
-            box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+            box-shadow: 0 0 8px rgba(52, 152, 219, 0.5);
         }
 
         .btn {
             background-color: #3498db;
-            color: #fff;
-            padding: 12px 20px;
+            color: white;
+            padding: 14px 0;
             border: none;
-            border-radius: 4px;
+            border-radius: 6px;
             font-size: 16px;
             cursor: pointer;
             width: 100%;
             margin-top: 20px;
+            transition: background 0.3s ease;
         }
 
         .btn:hover {
@@ -68,7 +74,8 @@
         }
 
         .forgot-password {
-            margin-top: 10px;
+            display: block;
+            margin-top: 12px;
             font-size: 14px;
             color: #3498db;
             text-decoration: none;
@@ -79,8 +86,8 @@
         }
 
         .register-link {
-            margin-top: 15px;
             display: block;
+            margin-top: 18px;
             font-size: 14px;
             color: #2c3e50;
         }
@@ -94,52 +101,18 @@
             text-decoration: underline;
         }
 
-        .social-login {
-            margin-top: 20px;
-        }
-
-        .social-btn {
-            padding: 10px;
-            border-radius: 4px;
-            font-size: 14px;
-            cursor: pointer;
-            margin: 5px;
-            display: inline-block;
-        }
-
-        .google-btn {
-            background-color: #db4437;
-            color: white;
-        }
-
-        .facebook-btn {
-            background-color: #3b5998;
-            color: white;
-        }
-
         /* Flash Messages */
         .flash-message {
-            padding: 10px;
-            margin-bottom: 15px;
-            border-radius: 4px;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            font-weight: bold;
             color: white;
         }
-
-        .flash-success {
-            background-color: #2ecc71;
-        }
-
-        .flash-danger {
-            background-color: #e74c3c;
-        }
-
-        .flash-warning {
-            background-color: #f39c12;
-        }
-
-        .flash-info {
-            background-color: #3498db;
-        }
+        .flash-success { background-color: #2ecc71; }
+        .flash-danger { background-color: #e74c3c; }
+        .flash-warning { background-color: #f39c12; }
+        .flash-info { background-color: #3498db; }
     </style>
 </head>
 <body>
@@ -147,7 +120,7 @@
         <div class="login-form">
             <h2>Login to ExploreKro</h2>
 
-            <!-- Flash Messages
+            <!-- Flash Messages -->
             {% with messages = get_flashed_messages(with_categories=true) %}
                 {% if messages %}
                     {% for category, message in messages %}
@@ -156,8 +129,9 @@
                         </div>
                     {% endfor %}
                 {% endif %}
-            {% endwith %} -->
+            {% endwith %}
 
+            <!-- Login Form -->
             <form action="{{ url_for('login') }}" method="POST">
                 <input type="email" name="email" class="form-input" placeholder="Email" required>
                 <input type="password" name="password" class="form-input" placeholder="Password" required>
@@ -168,11 +142,6 @@
 
             <div class="register-link">
                 Don't have an account? <a href="{{ url_for('register') }}">Register Here</a>
-            </div>
-
-            <div class="social-login">
-                <button class="social-btn google-btn">Login with Google</button>
-                <button class="social-btn facebook-btn">Login with Facebook</button>
             </div>
         </div>
     </div>
